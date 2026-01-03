@@ -1,4 +1,4 @@
-import { Property, PropertyWithCalculated } from '@/types';
+import { Property } from '@/types';
 import dayjs from 'dayjs';
 
 // 計算扣車坪

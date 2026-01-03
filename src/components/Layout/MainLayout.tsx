@@ -40,7 +40,7 @@ const { Header, Content } = Layout;
 const { useBreakpoint } = Grid;
 
 export default function MainLayout() {
-  const { currentUser, dataLoaded, refreshData, silentRefreshData, loadAllData } = useAppStore();
+  const { currentUser, dataLoaded, refreshData, loadAllData } = useAppStore();
   const [userModalVisible, setUserModalVisible] = useState(false);
   const [communityModalVisible, setCommunityModalVisible] = useState(false);
   const [propertyModalVisible, setPropertyModalVisible] = useState(false);

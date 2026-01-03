@@ -1,10 +1,8 @@
 import { useState } from 'react';
-import { Card, Button, Typography, message, Space } from 'antd';
+import { Card, Typography, message, Space } from 'antd';
 import { GoogleLogin, CredentialResponse } from '@react-oauth/google';
 import apiService from '@/services/api';
 import { saveToken } from '@/utils/auth';
-import useAppStore from '@/stores/useAppStore';
-import { User } from '@/types';
 
 const { Title, Text } = Typography;
 
@@ -14,7 +12,6 @@ interface LoginPageProps {
 
 export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
   const [loading, setLoading] = useState(false);
-  const { setCurrentUser } = useAppStore();
 
   const handleGoogleSuccess = async (credentialResponse: CredentialResponse) => {
     if (!credentialResponse.credential) {

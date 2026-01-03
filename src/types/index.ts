@@ -104,8 +104,10 @@ export interface ApiResponse<T = any> {
 export interface JWTPayload {
   user_id: string;
   email: string;
-  username: string;
-  display_name: string;
+  username?: string;
+  display_name?: string;
+  name?: string;
+  title?: string;
   role: UserRole;
   iat: number;
   exp: number;

@@ -4,7 +4,7 @@ import { EditOutlined, DeleteOutlined, ExpandOutlined, CompressOutlined, PlusOut
 import type { ColumnsType } from 'antd/es/table';
 import useAppStore from '@/stores/useAppStore';
 import { applyFilters } from '@/utils/filter';
-import { PropertyWithCalculated, Property, normalizeRole } from '@/types';
+import { PropertyWithCalculated, normalizeRole } from '@/types';
 import dayjs from 'dayjs';
 import apiService from '@/services/api';
 
@@ -341,42 +341,7 @@ export default function PropertyTable() {
     setEditModalVisible(true);
   };
 
-  // 開啟編輯表單
-  const handleEdit = (property: PropertyWithCalculated) => {
-    setEditingProperty(property);
-    form.setFieldsValue({
-      community_name: property.community_name,
-      total_price: property.total_price,
-      total_ping: property.total_ping,
-      parking_ping: property.parking_ping,
-      parking_price: property.parking_price,
-      floor_info: property.floor_info,
-      address: property.address,
-      status: property.status,
-      layout: property.layout,
-      notes: property.notes,
-    });
-    setEditModalVisible(true);
-  };
 
-  // 刪除物件
-  const handleDelete = async (property: PropertyWithCalculated) => {
-    setLoading(true);
-    try {
-      const response = await apiService.deleteProperty(property.id, currentUser?.name || '');
-      if (response.status === 'success') {
-        deleteProperty(property.id);
-        message.success('物件已刪除');
-      } else {
-        message.error(response.message || '刪除失敗');
-      }
-    } catch (error: any) {
-      console.error('Delete error:', error);
-      message.error('刪除失敗');
-    } finally {
-      setLoading(false);
-    }
-  };
 
   // 儲存編輯/新增
   const handleSave = async () => {
