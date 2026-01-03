@@ -1,0 +1,381 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f5f8fa;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ========== RWD 基礎設定 ========== */
+/* 超小螢幕 (手機直立) */
+@media (max-width: 576px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+/* 小螢幕 (手機橫放) */
+@media (min-width: 576px) and (max-width: 768px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+/* 中等螢幕 (平板) */
+@media (min-width: 768px) and (max-width: 992px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+/* 大螢幕 (桌面) */
+@media (min-width: 992px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+/* ========== Ant Design 客製化樣式 ========== */
+.ant-table {
+  font-size: 14px;
+}
+
+.ant-table-thead > tr > th {
+  background-color: #fafbfc;
+  font-weight: 600;
+  color: #2c3e50;
+  padding: 14px 12px;
+  border-bottom: 2px solid #e6eef2;
+}
+
+.ant-table-tbody > tr > td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.ant-table-tbody > tr:hover > td {
+  background-color: #f8fafc;
+}
+
+/* 斑馬紋效果 */
+.ant-table-tbody > tr.even-row > td {
+  background-color: #fafbfc;
+}
+
+.ant-table-tbody > tr.odd-row > td {
+  background-color: #ffffff;
+}
+
+.ant-table-tbody > tr.even-row:hover > td {
+  background-color: #f0f5fa;
+}
+
+.ant-table-tbody > tr.odd-row:hover > td {
+  background-color: #f0f5fa;
+}
+
+.ant-btn-primary {
+  background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+  border: none;
+  box-shadow: 0 2px 8px rgba(74, 144, 226, 0.3);
+}
+
+.ant-btn-primary:hover {
+  background: linear-gradient(135deg, #357ABD 0%, #2868a0 100%);
+  box-shadow: 0 4px 12px rgba(74, 144, 226, 0.4);
+}
+
+/* 卡片陰影效果 */
+.custom-card {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.3s ease;
+}
+
+.custom-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* ========== RWD 響應式調整 ========== */
+
+/* 手機版 (小於 768px) */
+@media (max-width: 768px) {
+  /* 表格字體縮小 */
+  .ant-table {
+    font-size: 12px;
+  }
+
+  .ant-table-thead > tr > th,
+  .ant-table-tbody > tr > td {
+    padding: 8px 4px;
+  }
+
+  /* 按鈕組自動換行 */
+  .ant-space {
+    flex-wrap: wrap;
+  }
+
+  /* Modal 寬度調整 */
+  .ant-modal {
+    max-width: 95vw !important;
+    margin: 8px auto;
+  }
+
+  /* Card 內邊距縮小 */
+  .ant-card-body {
+    padding: 12px;
+  }
+
+  /* 輸入框高度調整 */
+  .ant-input,
+  .ant-input-number,
+  .ant-select-selector {
+    height: 36px !important;
+  }
+
+  /* 表格橫向滾動提示 */
+  .ant-table-wrapper::after {
+    content: '👈 左右滑動查看更多';
+    display: block;
+    text-align: center;
+    padding: 8px;
+    font-size: 12px;
+    color: #999;
+    background: #f9f9f9;
+  }
+
+  /* 篩選器在手機版堆疊顯示 */
+  .filter-row-mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* 圖表高度調整 */
+  .recharts-responsive-container {
+    min-height: 250px !important;
+  }
+
+  /* 頭部Logo和標題調整 */
+  .header-title {
+    font-size: 14px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header-logo {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 16px !important;
+  }
+
+  /* 使用者選單簡化 */
+  .user-menu-mobile .ant-avatar {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .user-menu-mobile .user-info {
+    display: none; /* 手機版隱藏使用者名稱 */
+  }
+
+  /* 快速篩選按鈕縮小 */
+  .quick-filter-btn {
+    padding: 4px 8px !important;
+    font-size: 12px !important;
+  }
+}
+
+/* 平板版 (768px - 992px) */
+@media (min-width: 768px) and (max-width: 992px) {
+  .ant-table {
+    font-size: 13px;
+  }
+
+  .ant-modal {
+    max-width: 90vw !important;
+  }
+
+  .header-title {
+    font-size: 16px;
+  }
+}
+
+/* 桌面版 (大於 992px) */
+@media (min-width: 992px) {
+  .ant-modal {
+    max-width: 85vw;
+  }
+}
+
+/* ========== 滾動條美化 ========== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* ========== 觸控優化 ========== */
+@media (hover: none) and (pointer: coarse) {
+  /* 觸控裝置：增加按鈕尺寸 */
+  .ant-btn {
+    min-height: 40px;
+    padding: 8px 16px;
+  }
+
+  /* 觸控裝置：增加連結點擊區域 */
+  .ant-btn-link {
+    padding: 8px 12px;
+  }
+
+  /* 觸控裝置：Slider 滑塊加大 */
+  .ant-slider-handle {
+    width: 20px;
+    height: 20px;
+    margin-top: -8px;
+  }
+}
+
+/* ========== 載入動畫 ========== */
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+/* ========== 空白狀態優化 ========== */
+.ant-empty {
+  padding: 40px 20px;
+}
+
+@media (max-width: 768px) {
+  .ant-empty {
+    padding: 30px 15px;
+  }
+
+  .ant-empty-image {
+    height: 80px;
+  }
+}
+
+/* ========== 表格固定欄位在手機版的處理 ========== */
+@media (max-width: 768px) {
+  .ant-table-fixed-left,
+  .ant-table-fixed-right {
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* ========== 橫向滾動條顯示優化 ========== */
+.ant-table-body {
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ========== Form 表單 RWD ========== */
+@media (max-width: 768px) {
+  .ant-form-item-label {
+    padding-bottom: 4px;
+  }
+
+  .ant-form-item {
+    margin-bottom: 16px;
+  }
+
+  .ant-form-item-label > label {
+    font-size: 13px;
+  }
+}
+
+/* ========== 統計卡片 RWD ========== */
+.stats-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 768px) {
+  .stats-card-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+/* ========== 隱藏桌面版元素 ========== */
+@media (max-width: 768px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .hide-desktop {
+    display: none !important;
+  }
+}
+
+/* ========== 文字省略號 ========== */
+.text-ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.text-ellipsis-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ========== 安全區域適配 (iOS) ========== */
+@supports (padding: max(0px)) {
+  body {
+    padding-left: max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+    padding-bottom: max(0px, env(safe-area-inset-bottom));
+  }
+}
+
+/* ========== Ant Design Layout Header 修正 ========== */
+.ant-layout-header {
+  height: auto !important;
+  min-height: 64px;
+  line-height: normal !important;
+  padding: 12px 24px !important;
+}
+
+@media (max-width: 768px) {
+  .ant-layout-header {
+    min-height: 56px;
+    padding: 8px 12px !important;
+  }
+}
